@@ -1,2 +1,5 @@
 Makefile
 *.exe
+tools/bigint/run-testsuite
+tools/bigint/ChangeLog
+tools/bigint/README
