@@ -8,11 +8,12 @@ using namespace std;
 template<class T>
 void PrintVec(vector<T> list, int breakpoint = 10){
     int trackBreak = 1;
+    T listSize = list.size();
 
-    for(T i = 0; i < list.size(); i++){
+    for(T i = 0; i < listSize; i++){
 
         cout << list[i];
-        if(i != list.size() - 1){
+        if(i != listSize - 1){
             cout << ", ";
         }
 
