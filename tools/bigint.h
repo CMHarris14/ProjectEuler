@@ -50,6 +50,7 @@
 #define big_isPrime bigint::_big_isPrime
 #define big_isPalindrome bigint::_big_isPalindrome
 #define to_bigint bigint::_to_bigint
+#define bigintTstring bigint::_bigint_to_string
 
 
 // Big Integer Class
@@ -656,6 +657,9 @@ class bigint {
             bigint ans;
             ans.str = std::to_string(n);
             return ans;
+        }
+        static std::string _bigint_to_string(bigint n){
+            return n.str;
         }
 
 };
@@ -1340,4 +1344,22 @@ bigint VecSum(std::vector<bigint> list){
         total += i;
     }
     return total;
+}
+
+void PrintVec(std::vector<bigint> list, int breakpoint = 10){
+    int trackBreak = 1;
+    long long int ls = list.size();
+
+    for(long long int i = 0; i < ls; i++){
+        std::cout << list[i];
+        if(i != ls - 1){
+            std::cout << ", ";
+        }
+
+        if(trackBreak == breakpoint){
+            std::cout << std::endl;
+            trackBreak = 0;
+        }
+        trackBreak++;
+    }
 }
