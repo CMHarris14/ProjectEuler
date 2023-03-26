@@ -1338,6 +1338,15 @@ bool bigint::isPrime(std::string s) {                // checks if the String as 
     return true;
 }
 
+bigint digitSum(bigint n) {
+    std::string s = bigintTstring(n);
+    bigint total = 0;
+    for(int i = 0; i < s.length(); i++) {
+        total += s[i] - '0';
+    }
+    return total;
+}
+
 bigint VecSum(std::vector<bigint> list){
     bigint total = 0;
     for(bigint i : list){
