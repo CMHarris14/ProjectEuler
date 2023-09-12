@@ -52,3 +52,17 @@ int VecLocation(vector<T> list, T target){
     }
     return -1;
 }
+
+template<class T>
+vector<T> RemoveDupes(vector<T> list){
+    vector<T> unique;
+    sort(list.begin(), list.end());
+    unique.push_back(list[0]);
+
+    for(int i = 1; i < list.size(); i++){
+        if(list[i] != list[i - 1]){
+            unique.push_back(list[i]);
+        }
+    }
+    return unique;
+}
