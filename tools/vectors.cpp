@@ -42,3 +42,13 @@ vector<T> MakeVec(T low, T high){
     }
     return list;
 }
+
+template<class T>
+int VecLocation(vector<T> list, T target){
+    for(int i = 0; i < list.size(); i++){
+        if(list[i] == target){
+            return i;
+        }
+    }
+    return -1;
+}
