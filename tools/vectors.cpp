@@ -44,6 +44,16 @@ vector<T> MakeVec(T low, T high){
 }
 
 template<class T>
+int VecLocation(vector<T> list, T target){
+    for(int i = 0; i < list.size(); i++){
+        if(list[i] == target){
+            return i;
+        }
+    }
+    return -1;
+}
+
+template<class T>
 vector<T> RemoveDupes(vector<T> list){
     vector<T> unique;
     sort(list.begin(), list.end());
