@@ -1,6 +1,5 @@
 Makefile
 *.exe
-tools/bigint/run-testsuite
-tools/bigint/ChangeLog
-tools/bigint/README
 *.code-workspace
+*.lock
+Rust/euler/target
