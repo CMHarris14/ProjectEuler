@@ -1,19 +1,13 @@
 use std::thread;
+use super::math;
+use super::primes;
 
-fn int_sqrt(n: i128) -> i128 {
-    let mut x = n;
-    let mut y = (x + 1) >> 1;
-    while y < x {
-        x = y;
-        y = (x + n / x) >> 1;
-    }
-    return x
-}
 
+//Divide a value range into pieces to be procesed on seperate threads
 fn generate_ranges(value: i128, segments: i128) -> Vec<(i128, i128)> {
-    let segment_size = value / segments;
-    let mut ranges = Vec::new();
-    let mut start = 1;
+    let segment_size: i128 = value / segments;
+    let mut ranges: Vec<(i128, i128)> = Vec::new();
+    let mut start: i128 = 1;
 
     for i in 0..segments {
         let end = if i == segments - 1 {
@@ -28,8 +22,9 @@ fn generate_ranges(value: i128, segments: i128) -> Vec<(i128, i128)> {
     return ranges
 }
 
+//Find all factors for n in a given range
 fn factors_range(n: i128, start: i128, end: i128) -> Vec<i128> {
-    let mut result = Vec::new();
+    let mut result: Vec<i128> = Vec::new();
     for i in start..=end {
         if n % i == 0 {
             result.push(i);
@@ -42,11 +37,13 @@ fn factors_range(n: i128, start: i128, end: i128) -> Vec<i128> {
 }
 
 pub fn factor(n: i128) -> Vec<i128> {
-    let limit = int_sqrt(n);
-    let mut threads = vec![];
+    //Limit the search range to no more than the square root
+    let limit: i128 = math::int_sqrt(n);
+    let mut threads: Vec<thread::JoinHandle<Vec<i128>>> = vec![];
 
-    let ranges = generate_ranges(limit, 2);
+    let ranges: Vec<(i128, i128)> = generate_ranges(limit, 12);
 
+    //Assign ranges to seperate threads
     for &(start, end) in &ranges {
         let n_clone = n;
         threads.push(thread::spawn(move || factors_range(n_clone, start, end)));
@@ -64,4 +61,13 @@ pub fn factor(n: i128) -> Vec<i128> {
     return result
 }
 
-// pub fn prime_factor(n: i64)
+pub fn prime_factors(n: i128) -> Vec<i128> {
+    let factors: Vec<i128> = factor(n);
+    let mut prime_factors: Vec<i128> = vec![];
+    for &num in &factors{
+        if primes::is_prime(num){
+            prime_factors.push(num);
+        }
+    }
+    return prime_factors;
+}
