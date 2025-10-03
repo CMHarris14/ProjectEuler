@@ -22,7 +22,4 @@ fn main() {
     }
 
     println!("{}", pyramid[0][0]);
-
-
-    
 }
