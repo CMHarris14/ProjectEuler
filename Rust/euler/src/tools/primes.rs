@@ -32,3 +32,16 @@ pub fn prime_sieve(limit: i128) -> Vec<i128> {
         .collect()
 }
 
+pub fn is_prime(num: i128) -> bool {
+    if num < 2 {
+        return false
+    }
+
+    for divisor in 2..=math::int_sqrt(num) {
+        if num % divisor == 0 {
+            return false;
+        }
+    }
+
+    true
+}
